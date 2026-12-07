@@ -2,6 +2,7 @@ using AttendanceMonitoring.Web.Shared;
 using Microsoft.Extensions.Options;
 using MongoDB.Bson;
 using MongoDB.Driver;
+using AttendanceMonitoring.Web.Modules.IdentityAccess.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.Configure<MongoSettings>(builder.Configuration.GetSection("Mongo"));
@@ -14,13 +15,19 @@ builder.Services.AddSingleton(sp =>
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddSingleton<UserStorage>();
+builder.Services.AddSingleton<DatabaseSeeder>();
+
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<IMongoDatabase>();
     db.RunCommand<BsonDocument>(new BsonDocument("ping", 1));
     Console.WriteLine("MongoDB connected.");
-} //Checks its all connected
+
+    scope.ServiceProvider.GetRequiredService<DatabaseSeeder>().Seed();
+    Console.WriteLine("Seed data checked.");
+}//Checks its all connected
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
