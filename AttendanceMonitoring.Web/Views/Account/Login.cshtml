@@ -1,0 +1,25 @@
+@model List<AttendanceMonitoring.Web.Modules.IdentityAccess.Models.AppUser>
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<h1>Sign in</h1>
+<p class="text-muted">Mock login. Choose a user. In the full system, the university single sign-on does this step.</p>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form asp-action="Login" method="post" class="col-md-4">
+    <div class="mb-3">
+        <label for="userId" class="form-label">User</label>
+        <select id="userId" name="userId" class="form-select">
+            @foreach (var u in Model)
+            {
+                <option value="@u.Id">@u.Name (@u.Role)</option>
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Sign in</button>
+</form>

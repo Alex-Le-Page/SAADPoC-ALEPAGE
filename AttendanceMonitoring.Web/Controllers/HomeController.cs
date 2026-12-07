@@ -1,11 +1,13 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using AttendanceMonitoring.Web.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AttendanceMonitoring.Web.Controllers;
 
 public class HomeController : Controller
 {
+    [Authorize]
     public IActionResult Index()
     {
         return View();
