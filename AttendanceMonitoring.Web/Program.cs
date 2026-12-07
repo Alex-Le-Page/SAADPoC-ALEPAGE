@@ -1,9 +1,26 @@
+using AttendanceMonitoring.Web.Shared;
+using Microsoft.Extensions.Options;
+using MongoDB.Bson;
+using MongoDB.Driver;
+
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.Configure<MongoSettings>(builder.Configuration.GetSection("Mongo"));
+builder.Services.AddSingleton<IMongoClient>(sp =>
+    new MongoClient(sp.GetRequiredService<IOptions<MongoSettings>>().Value.ConnectionString));
+builder.Services.AddSingleton(sp =>
+    sp.GetRequiredService<IMongoClient>().GetDatabase(
+        sp.GetRequiredService<IOptions<MongoSettings>>().Value.DatabaseName));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<IMongoDatabase>();
+    db.RunCommand<BsonDocument>(new BsonDocument("ping", 1));
+    Console.WriteLine("MongoDB connected.");
+} //Checks its all connected
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
