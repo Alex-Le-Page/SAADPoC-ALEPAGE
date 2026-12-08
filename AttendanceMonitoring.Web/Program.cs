@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using AttendanceMonitoring.Web.Modules.AcademicStructure.Data;
 using AttendanceMonitoring.Web.Modules.AcademicStructure.Contracts;
 using AttendanceMonitoring.Web.Modules.AcademicStructure.Services;
+using AttendanceMonitoring.Web.Modules.Attendance.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.Configure<MongoSettings>(builder.Configuration.GetSection("Mongo"));
@@ -34,6 +35,8 @@ builder.Services.AddSingleton<AcademicStructureStorage>();
 builder.Services.AddScoped<AcademicStructureService>();
 builder.Services.AddScoped<IAcademicStructureLookup>(provider =>
     provider.GetRequiredService<AcademicStructureService>());
+
+builder.Services.AddSingleton<AttendanceStorage>();
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
