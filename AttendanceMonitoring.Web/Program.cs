@@ -4,6 +4,7 @@ using MongoDB.Bson;
 using MongoDB.Driver;
 using AttendanceMonitoring.Web.Modules.IdentityAccess.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using AttendanceMonitoring.Web.Modules.AcademicStructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.Configure<MongoSettings>(builder.Configuration.GetSection("Mongo"));
@@ -25,6 +26,8 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddSingleton<UserStorage>();
 builder.Services.AddSingleton<DatabaseSeeder>();
+
+builder.Services.AddSingleton<AcademicStructureStorage>();
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
