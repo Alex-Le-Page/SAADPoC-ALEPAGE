@@ -11,4 +11,6 @@ public class Enrolment
     public string StudentId { get; set; } = "";
 
     public string ModuleId { get; set; } = "";
+
+    public string StudentName { get; set; } = "";
 }

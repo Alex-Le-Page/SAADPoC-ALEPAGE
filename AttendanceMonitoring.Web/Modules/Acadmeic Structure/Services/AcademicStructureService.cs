@@ -51,4 +51,15 @@ public class AcademicStructureService : IAcademicStructureLookup
             session.StartTimeUtc,
             session.EndTimeUtc);
     }
+
+    public List<SessionSummary> GetSessionsForTutor(string tutorId)
+    {
+        var moduleIds = _storage.GetModuleIdsTaughtBy(tutorId);
+        return _storage.GetSessionsForModules(moduleIds).Select(ToSummary).ToList();
+    }
+
+    public List<StudentSummary> GetStudentsInModule(string moduleId) =>
+        _storage.GetEnrolmentsForModule(moduleId)
+                .Select(e => new StudentSummary(e.StudentId, e.StudentName))
+                .ToList();
 }

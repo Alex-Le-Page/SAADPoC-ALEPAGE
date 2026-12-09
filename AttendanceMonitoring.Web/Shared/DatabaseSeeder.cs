@@ -45,26 +45,29 @@ public class DatabaseSeeder
 
     private void SeedModulesAndEnrolments()
     {
-        if (_academic.CountModules() > 0) return; //already seeded
-
-        _academic.InsertModules(new[]
-        {
-            new CourseModule { Id = "mod1", Code = "SAAD101", Title = "Software Architecture and Design", TutorId = "tutor1" },
-            new CourseModule { Id = "mod2", Code = "DBS102",  Title = "Database Systems",                 TutorId = "tutor2" }
-        });
+        //Upserts is built in and just means its safe on every start-up, and changes to the seed apply
+        //automatically without wiping the database
+        _academic.UpsertModule(new CourseModule { Id = "mod1", Code = "SAAD101", Title = "Software Architecture and Design", TutorId = "tutor1" });
+        _academic.UpsertModule(new CourseModule { Id = "mod2", Code = "DBS102", Title = "Database Systems", TutorId = "tutor2" });
 
         //I put student1 is on module 1, student2 and student3 on both,
         //student4 on mod2, student5 on neither to help with access testing
-        _academic.InsertEnrolments(new[]
-        {
-            new Enrolment { Id = "student1-mod1", StudentId = "student1", ModuleId = "mod1" },
-            new Enrolment { Id = "student2-mod1", StudentId = "student2", ModuleId = "mod1" },
-            new Enrolment { Id = "student3-mod1", StudentId = "student3", ModuleId = "mod1" },
-            new Enrolment { Id = "student2-mod2", StudentId = "student2", ModuleId = "mod2" },
-            new Enrolment { Id = "student3-mod2", StudentId = "student3", ModuleId = "mod2" },
-            new Enrolment { Id = "student4-mod2", StudentId = "student4", ModuleId = "mod2" }
-        });
+        Enrol("student1", "Aisha Khan", "mod1");
+        Enrol("student2", "Ben Carter", "mod1");
+        Enrol("student3", "Chloe Evans", "mod1");
+        Enrol("student2", "Ben Carter", "mod2");
+        Enrol("student3", "Chloe Evans", "mod2");
+        Enrol("student4", "Dan Moore", "mod2");
     }
+
+    private void Enrol(string studentId, string studentName, string moduleId) =>
+        _academic.UpsertEnrolment(new Enrolment
+        {
+            Id = $"{studentId}-{moduleId}",
+            StudentId = studentId,
+            StudentName = studentName,
+            ModuleId = moduleId
+        });
 
     //sessions are refreshed on every start-up so there is always a session that is open "right now" for the demo.
     //the ids stay the same so that attendance records saved earlier still match

@@ -33,4 +33,11 @@ public class AttendanceStorage
             return false;
         }
     }
+
+    public List<AttendanceRecord> GetBySession(string sessionId) =>
+    _records.Find(r => r.SessionId == sessionId).ToList();
+
+    // this replaces an existing record and is used by overrides
+    public void Replace(AttendanceRecord record) =>
+        _records.ReplaceOne(r => r.Id == record.Id, record);
 }

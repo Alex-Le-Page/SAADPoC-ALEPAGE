@@ -57,4 +57,16 @@ public class AcademicStructureStorage
     //Insert the session, or replace it if one with the same id exists
     public void UpsertSession(Session session) =>
         _sessions.ReplaceOne(s => s.Id == session.Id, session, new ReplaceOptions { IsUpsert = true });
+
+    public List<string> GetModuleIdsTaughtBy(string tutorId) =>
+    _modules.Find(m => m.TutorId == tutorId).ToList().Select(m => m.Id).ToList();
+
+    public List<Enrolment> GetEnrolmentsForModule(string moduleId) =>
+        _enrolments.Find(e => e.ModuleId == moduleId).SortBy(e => e.StudentName).ToList();
+
+    public void UpsertModule(CourseModule module) =>
+        _modules.ReplaceOne(m => m.Id == module.Id, module, new ReplaceOptions { IsUpsert = true });
+
+    public void UpsertEnrolment(Enrolment enrolment) =>
+        _enrolments.ReplaceOne(e => e.Id == enrolment.Id, enrolment, new ReplaceOptions { IsUpsert = true });
 }

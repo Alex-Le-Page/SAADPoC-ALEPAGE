@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AttendanceMonitoring.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9dce273acc7a57b3633ba0caa741db284a44e779")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3de6ecfeee89832bd400c65290003f2f3dc3a4ce")]
 [assembly: System.Reflection.AssemblyProductAttribute("AttendanceMonitoring.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AttendanceMonitoring.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
