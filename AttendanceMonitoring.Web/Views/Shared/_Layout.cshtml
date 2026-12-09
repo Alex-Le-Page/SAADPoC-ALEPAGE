@@ -25,6 +25,12 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            @if (User.IsInRole("Student"))
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link text-dark" asp-controller="Attendance" asp-action="Register">Register attendance</a>
+                                    </li>
+                                }
                         </li>
                     </ul>
                     @if (User.Identity?.IsAuthenticated == true)
