@@ -8,11 +8,11 @@ namespace AttendanceMonitoring.Web.Modules.Attendance.Services;
 
 public class AttendanceService
 {
-    private readonly AttendanceStorage _storage;
-    private readonly IAcademicStructureLookup _academic; // contract 2
-    private readonly IAccessPolicy _access;              // contract 1
+    private readonly IAttendanceStorage _storage;
+    private readonly IAcademicStructureLookup _academic; //contract 2
+    private readonly IAccessPolicy _access;              //contract 1
 
-    public AttendanceService(AttendanceStorage storage, IAcademicStructureLookup academic, IAccessPolicy access)
+    public AttendanceService(IAttendanceStorage storage, IAcademicStructureLookup academic, IAccessPolicy access)
     {
         _storage = storage;
         _academic = academic;

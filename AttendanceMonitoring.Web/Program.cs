@@ -39,7 +39,7 @@ builder.Services.AddScoped<AcademicStructureService>();
 builder.Services.AddScoped<IAcademicStructureLookup>(provider =>
     provider.GetRequiredService<AcademicStructureService>());
 
-builder.Services.AddSingleton<AttendanceStorage>();
+builder.Services.AddSingleton<IAttendanceStorage, AttendanceStorage>();
 
 builder.Services.AddScoped<AttendanceService>();
 

@@ -4,7 +4,7 @@ using MongoDB.Driver;
 namespace AttendanceMonitoring.Web.Modules.Attendance.Data;
 
 //this is the only class that reads and writes the attendance records collection
-public class AttendanceStorage
+public class AttendanceStorage : IAttendanceStorage
 {
     private readonly IMongoCollection<AttendanceRecord> _records;
 
