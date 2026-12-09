@@ -9,6 +9,8 @@ using AttendanceMonitoring.Web.Modules.AcademicStructure.Contracts;
 using AttendanceMonitoring.Web.Modules.AcademicStructure.Services;
 using AttendanceMonitoring.Web.Modules.Attendance.Data;
 using AttendanceMonitoring.Web.Modules.Attendance.Services;
+using AttendanceMonitoring.Web.Modules.IdentityAccess.Contracts;
+using AttendanceMonitoring.Web.Modules.IdentityAccess.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.Configure<MongoSettings>(builder.Configuration.GetSection("Mongo"));
@@ -40,6 +42,10 @@ builder.Services.AddScoped<IAcademicStructureLookup>(provider =>
 builder.Services.AddSingleton<AttendanceStorage>();
 
 builder.Services.AddScoped<AttendanceService>();
+
+builder.Services.AddScoped<AccessPolicyService>();
+builder.Services.AddScoped<IAccessPolicy>(provider =>
+    provider.GetRequiredService<AccessPolicyService>());
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
