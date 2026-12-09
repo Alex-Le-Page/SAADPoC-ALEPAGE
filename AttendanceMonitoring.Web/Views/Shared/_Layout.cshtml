@@ -32,6 +32,12 @@
                                     </li>
                                 }
                         </li>
+                        @if (User.IsInRole("Tutor"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="TutorAttendance" asp-action="Sessions">Manage attendance</a>
+                            </li>
+                        }
                     </ul>
                     @if (User.Identity?.IsAuthenticated == true)
                     {

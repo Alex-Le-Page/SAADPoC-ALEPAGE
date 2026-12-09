@@ -1,0 +1,40 @@
+@model List<AttendanceMonitoring.Web.Modules.AcademicStructure.Contracts.SessionSummary>
+@{
+    ViewData["Title"] = "Manage attendance";
+}
+
+<h1>Manage attendance</h1>
+<p class="text-muted">Sessions for your modules.</p>
+
+@if (!Model.Any())
+{
+    <p>You don't teach any modules with sessions.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Module</th>
+                <th>Session</th>
+                <th>Starts</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.ModuleTitle</td>
+                    <td>@s.Title</td>
+                    <td>@s.StartTimeUtc.ToLocalTime().ToString("ddd d MMM, HH:mm")</td>
+                    <td>
+                        <a class="btn btn-outline-primary btn-sm" asp-action="Manage" asp-route-sessionId="@s.Id">
+                            Manage attendance
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -15,4 +15,10 @@ public interface IAcademicStructureLookup
 
     //gets list of every session of every module this student is enrolled on
     List<SessionSummary> GetSessionsForStudent(string studentId);
+
+    //every session of every module this tutor teaches
+    List<SessionSummary> GetSessionsForTutor(string tutorId);
+
+    //the students enrolled on a module
+    List<StudentSummary> GetStudentsInModule(string moduleId);
 }

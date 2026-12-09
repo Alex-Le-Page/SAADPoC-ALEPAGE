@@ -1,0 +1,64 @@
+@using AttendanceMonitoring.Web.Modules.Attendance.Models
+@model SessionRegisterView
+@{
+    ViewData["Title"] = "Manage attendance";
+}
+
+<p><a asp-action="Sessions">&larr; All sessions</a></p>
+
+<h1>@Model.Session.ModuleTitle</h1>
+<p class="text-muted">
+    @Model.Session.Title,
+    @Model.Session.StartTimeUtc.ToLocalTime().ToString("ddd d MMM, HH:mm")
+    to @Model.Session.EndTimeUtc.ToLocalTime().ToString("HH:mm")
+</p>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var line in Model.Students)
+        {
+            <tr>
+                <td>@line.StudentName</td>
+                <td>
+                    @if (line.Status != null)
+                    {
+                        <span class="badge bg-secondary">@line.Status</span>
+                        @if (line.CorrectionCount > 0)
+                        {
+                            <span class="text-muted small">(corrected @line.CorrectionCount time(s))</span>
+                        }
+                    }
+                    else
+                    {
+                        <form asp-action="Record" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="sessionId" value="@Model.Session.Id" />
+                            <input type="hidden" name="studentId" value="@line.StudentId" />
+                            <select name="status" class="form-select form-select-sm w-auto">
+                                @foreach (var option in Enum.GetValues<AttendanceStatus>())
+                                {
+                                    <option value="@option">@option</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-primary btn-sm">Record</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
