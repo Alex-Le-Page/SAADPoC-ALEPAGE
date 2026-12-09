@@ -54,4 +54,32 @@ public class TutorAttendanceController : Controller
         TempData[result.Success ? "Success" : "Error"] = result.Message;
         return RedirectToAction(nameof(Manage), new { sessionId });
     }
+
+    //get /TutorAttendance/History aka the change history for one students record
+    [HttpGet]
+    public IActionResult History(string sessionId, string studentId)
+    {
+        var view = _service.GetHistory(CurrentUserId, CurrentRole, sessionId, studentId);
+
+        //if no such record or not this tutor's module show "Access denied"
+        if (view == null) return Forbid();
+
+        return View(view);
+    }
+
+    // POST /TutorAttendance/ChangeStatus for override.
+    [HttpPost, ValidateAntiForgeryToken]
+    public IActionResult ChangeStatus(string sessionId, string studentId, AttendanceStatus newStatus, string? reason)
+    {
+        if (!ModelState.IsValid)
+        {
+            TempData["Error"] = "That is not an allowed status.";
+            return RedirectToAction(nameof(Manage), new { sessionId });
+        }
+
+        var result = _service.OverrideStatus(CurrentUserId, CurrentRole, sessionId, studentId, newStatus, reason);
+
+        TempData[result.Success ? "Success" : "Error"] = result.Message;
+        return RedirectToAction(nameof(Manage), new { sessionId });
+    }
 }

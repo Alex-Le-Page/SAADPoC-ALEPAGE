@@ -42,6 +42,26 @@
                         {
                             <span class="text-muted small">(corrected @line.CorrectionCount time(s))</span>
                         }
+                        <a class="small ms-2" asp-action="History"
+                           asp-route-sessionId="@Model.Session.Id"
+                           asp-route-studentId="@line.StudentId">View history</a>
+
+                        <details class="mt-1">
+                            <summary class="small text-primary" style="cursor:pointer">Change status</summary>
+                            <form asp-action="ChangeStatus" method="post" class="d-flex flex-wrap gap-2 mt-2">
+                                <input type="hidden" name="sessionId" value="@Model.Session.Id" />
+                                <input type="hidden" name="studentId" value="@line.StudentId" />
+                                <select name="newStatus" class="form-select form-select-sm w-auto">
+                                    @foreach (var option in Enum.GetValues<AttendanceStatus>().Where(o => o != line.Status))
+                                    {
+                                        <option value="@option">@option</option>
+                                    }
+                                </select>
+                                <input type="text" name="reason" class="form-control form-control-sm w-auto"
+                                       placeholder="Reason (required)" maxlength="500" required />
+                                <button type="submit" class="btn btn-warning btn-sm">Change</button>
+                            </form>
+                        </details>
                     }
                     else
                     {

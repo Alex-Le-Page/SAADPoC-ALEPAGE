@@ -1,0 +1,49 @@
+@using AttendanceMonitoring.Web.Modules.Attendance.Models
+@model StudentHistoryView
+@{
+    ViewData["Title"] = "Attendance history";
+}
+
+<p><a asp-action="Manage" asp-route-sessionId="@Model.Session.Id">&larr; Back to session</a></p>
+
+<h1>Attendance history</h1>
+<p class="text-muted">@Model.StudentName, @Model.Session.ModuleTitle, @Model.Session.Title</p>
+
+<p>
+    Originally recorded as <strong>@Model.OriginalStatus</strong>
+    by @Model.RecordedByUserId
+    on @Model.RecordedAtUtc.ToLocalTime().ToString("d MMM yyyy, HH:mm").
+</p>
+
+@if (!Model.Corrections.Any())
+{
+    <p>No changes have been made to this record.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>When</th>
+                <th>Changed by</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Reason</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var change in Model.Corrections)
+            {
+                <tr>
+                    <td>@change.ChangedAtUtc.ToLocalTime().ToString("d MMM yyyy, HH:mm")</td>
+                    <td>@change.ChangedByUserId</td>
+                    <td>@change.PreviousStatus</td>
+                    <td>@change.NewStatus</td>
+                    <td>@change.Reason</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<p>Current status: <span class="badge bg-secondary">@Model.CurrentStatus</span></p>
