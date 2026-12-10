@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AttendanceMonitoring.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7353c2c0b421f0369fc73c6a49608b8926eb236e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ff339bb5b16430bb5117599930281ccd0c063759")]
 [assembly: System.Reflection.AssemblyProductAttribute("AttendanceMonitoring.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AttendanceMonitoring.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
